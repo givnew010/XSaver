@@ -1,0 +1,79 @@
+<!-- android/app/src/main/AndroidManifest.xml -->
+<!-- ─────────────────────────────────────────────────────────── -->
+<!-- الإعدادات الجوهرية لتفعيل استقبال المشاركة من تطبيق X -->
+<!-- ─────────────────────────────────────────────────────────── -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.xsaver">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:name=".MainApplication"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:allowBackup="false"
+        android:theme="@style/AppTheme">
+
+        <!-- ── Activity الرئيسية ─────────────────────────── -->
+        <activity
+            android:name=".MainActivity"
+            android:label="@string/app_name"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|uiMode"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- URL Scheme: xsaver:// للاستقبال من iOS Share Extension -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="xsaver" />
+            </intent-filter>
+        </activity>
+
+        <!-- ── Share Activity - تستقبل المشاركة من X ──────── -->
+        <activity
+            android:name=".ShareActivity"
+            android:label="X Saver"
+            android:theme="@style/Theme.Transparent"
+            android:exported="true">
+
+            <!-- استقبال النص العادي (يشمل روابط X) -->
+            <intent-filter android:label="حفظ في X Saver">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+
+            <!-- استقبال روابط x.com مباشرة -->
+            <intent-filter android:label="حفظ في X Saver" android:autoVerify="true">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="https"
+                    android:host="x.com"
+                    android:pathPrefix="/*/status/" />
+            </intent-filter>
+
+            <!-- استقبال روابط twitter.com (الاسم القديم) -->
+            <intent-filter android:label="حفظ في X Saver" android:autoVerify="true">
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="https"
+                    android:host="twitter.com"
+                    android:pathPrefix="/*/status/" />
+            </intent-filter>
+        </activity>
+
+    </application>
+</manifest>

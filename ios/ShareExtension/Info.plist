@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  ملف الإعدادات لـ Share Extension على iOS
+  يسمح للمستخدم بمشاركة روابط X/Twitter مباشرة للتطبيق
+-->
+<plist version="1.0">
+<dict>
+  <key>CFBundleDisplayName</key>
+  <string>حفظ في X Saver</string>
+  
+  <key>CFBundleIdentifier</key>
+  <string>com.yourcompany.xsaver.ShareExtension</string>
+  
+  <key>CFBundleName</key>
+  <string>XSaverShareExtension</string>
+  
+  <key>CFBundleVersion</key>
+  <string>1</string>
+  
+  <key>CFBundleShortVersionString</key>
+  <string>1.0</string>
+  
+  <key>NSExtension</key>
+  <dict>
+    <!-- نوع الامتداد: Share Extension -->
+    <key>NSExtensionPointIdentifier</key>
+    <string>com.apple.share-services</string>
+    
+    <!-- الـ ViewController الخاص بالامتداد -->
+    <key>NSExtensionPrincipalClass</key>
+    <string>ShareViewController</string>
+    
+    <!-- الأنواع المقبولة للمشاركة -->
+    <key>NSExtensionAttributes</key>
+    <dict>
+      <key>NSExtensionActivationRule</key>
+      <dict>
+        <!-- قبول الروابط العامة -->
+        <key>NSExtensionActivationSupportsWebURLWithMaxCount</key>
+        <integer>1</integer>
+        <!-- قبول الروابط من داخل تطبيقات -->
+        <key>NSExtensionActivationSupportsWebPageWithMaxCount</key>
+        <integer>1</integer>
+        <!-- قبول النص العادي -->
+        <key>NSExtensionActivationSupportsText</key>
+        <true/>
+      </dict>
+    </dict>
+  </dict>
+  
+  <!-- App Group لمشاركة البيانات بين التطبيق والامتداد -->
+  <key>AppGroupIdentifier</key>
+  <string>group.com.yourcompany.xsaver</string>
+</dict>
+</plist>

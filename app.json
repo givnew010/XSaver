@@ -1,0 +1,58 @@
+{
+  "expo": {
+    "name": "X Saver",
+    "slug": "x-saver",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0a0f1a"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.yourcompany.xsaver",
+      "infoPlist": {
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true
+        }
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0a0f1a"
+      },
+      "package": "com.yourcompany.xsaver",
+      "intentFilters": [
+        {
+          "action": "android.intent.action.SEND",
+          "autoVerify": true,
+          "data": [
+            { "scheme": "https", "host": "x.com" },
+            { "scheme": "https", "host": "twitter.com" },
+            { "mimeType": "text/plain" }
+          ],
+          "category": ["android.intent.category.DEFAULT", "android.intent.category.BROWSABLE"]
+        }
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "react-native-share-menu",
+        {
+          "ios": {
+            "shareExtensionName": "XSaverShareExtension",
+            "appGroupIdentifier": "group.com.yourcompany.xsaver"
+          }
+        }
+      ]
+    ]
+  }
+}
